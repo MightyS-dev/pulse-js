@@ -2,6 +2,13 @@
 
 All notable changes to this package are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-14
+
+First stable release. No change to the public API, defaults or wire format since 0.9.8. From now on, breaking changes come
+only in a new major version.
+
+Migrating from 0.9.x: change the version number only.
+
 ## [0.9.8] - 2026-11-18
 
 ### Changed

@@ -42,7 +42,7 @@ describe('background session length', () => {
     expect(h.requests[0]!.keepalive).toBe(true);
     expect(backgrounds(h)).toHaveLength(1);
     expect(backgrounds(h)[0]).toMatchObject({ timestamp: new Date(START + 60000).toISOString(),
-      props: { foregroundSeconds: 60 }, system: { sessionSeconds: '60', sdkVersion: '0.9.8' } });
+      props: { foregroundSeconds: 60 }, system: { sessionSeconds: '60', sdkVersion: '1.0.0' } });
     expect(signals(h).some(s => s.type === 'pulse.app_opened')).toBe(false);
   });
 

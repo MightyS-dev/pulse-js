@@ -1,0 +1,43 @@
+name: Publish to npm
+
+# Started by hand after the release tag is pushed. It signs in to npm with the short-lived identity of this
+# workflow (trusted publishing), so no npm token is stored anywhere.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish. The tag with the same name must exist.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.version }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check that the tag and package.json agree
+        env:
+          VERSION: ${{ inputs.version }}
+        run: test "$(node -p 'require("./package.json").version')" = "$VERSION"
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run size
+      - run: npm publish
